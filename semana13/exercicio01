@@ -1,0 +1,78 @@
+class No:
+    def __init__(self,viajante):
+        self.viajante=viajante
+        self.proximo=None
+        self.anterior=None
+class Deque:
+    def __init__(self):
+        self.cabeca=None
+        self.cauda=None
+
+    def inserir_i(self,viajante):
+        novo= No(viajante)
+        if self.cabeca is None:
+            self.cabeca =self.cauda=novo
+            return
+        novo.proximo=self.cabeca
+        self.cabeca.anterior=novo
+        self.cabeca=novo
+    def inserir_f(self,viajante):
+        novo=No(viajante)
+        if self.cabeca is None:
+            self.cabeca=self.cauda=novo
+            return
+        novo.anterior=self.cauda
+        self.cauda.proximo=novo
+        self.cauda=novo
+    def enviar_i(self):
+        if self.cabeca is None:
+            print("lista vazia")
+            return
+        self.cabeca=self.cabeca.proximo
+        self.cabeca.anterior=None
+    def enviar_f(self):
+        if self.cabeca is None:
+            print("lista vazia")
+            return
+        self.cauda=self.cauda.anterior
+        self.cauda.proximo=None
+    def apresentar(self):
+        aux=self.cabeca
+        if self.cabeca is None:
+            print("lista vazia")
+            return
+        while aux is not None:
+            print("-", aux.viajante)
+            aux= aux.proximo
+def menu():
+    print("1 - Adicionar viajante no início da fila")
+    print("2 - Adicionar viajante no final da fila")
+    print("3 - Enviar viajante do início para a missão")
+    print("4 - Enviar viajante do final para a missão")
+    print("5 - Apresentar fila de viajantes")
+    print("6 - Sair")
+    opcao = int(input("digite a opcao desejada:"))
+    return opcao
+def main():
+    opcao =0
+    deque=Deque()
+    while opcao != 6:
+        opcao=menu()
+        if opcao ==1:
+            viajante= input("digite o nome do viajante:")
+            deque.inserir_i(viajante)
+        elif opcao ==2:
+            viajante = input("digite o nome do viajante: ")
+            deque.inserir_f(viajante)
+        elif opcao ==3:
+            deque.enviar_i()
+        elif opcao ==4:
+            deque.enviar_f()
+        elif opcao ==5:
+            deque.apresentar()
+        elif opcao ==6:
+            print("saindoo...")
+        else:
+            print("opcao invalida")
+
+main()
